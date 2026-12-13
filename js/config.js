@@ -3,7 +3,7 @@
 window.APP_CONFIG = {
   // 1) Dán đường link Ứng dụng web của Apps Script (dạng https://script.google.com/macros/s/.../exec) vào giữa hai dấu "".
   //    Để trống "" thì web chạy ở CHẾ ĐỘ THỬ: dữ liệu chỉ lưu trên máy đang mở web.
-  sheetUrl: "",
+  sheetUrl: "https://script.google.com/macros/s/AKfycbyGu750VBU-lBIwnfGrkr8aJJi387dtqxQaOjRaRnf2wGB_X355X1D1UXnmSsi4Xtsc/exec",
 
   // Trang giáo viên tự tải lại dữ liệu sau mỗi bao nhiêu giây
   sheetPollSeconds: 8,
