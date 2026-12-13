@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 376 301" width="376" height="301" font-family="Times New Roman,serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0369a1" stroke-width="1.2"/></pattern></defs>
+<line x1="26.0" y1="274.8" x2="350.1" y2="274.8" stroke="#a16207" stroke-width="2.2"/>
+<line x1="47.0" y1="274.8" x2="47.0" y2="267.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="47.0" y1="267.8" x2="315.1" y2="42.8" stroke="#64748b" stroke-width="1.6"/>
+<line x1="47.0" y1="267.8" x2="315.1" y2="267.8" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="315.1" y1="267.8" x2="315.1" y2="42.8" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<polygon points="315.1,26.0 327.7,42.8 315.1,59.6 302.5,42.8" fill="#f87171" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>
+<polyline points="303.9,267.8 303.9,256.6 315.1,256.6" fill="none" stroke="#1f2937" stroke-width="1.1" stroke-linejoin="round"/>
+<polyline points="89.0,267.8 89.0,266.8 89.0,265.8 88.9,264.8 88.8,263.9 88.7,262.9 88.6,261.9 88.4,261.0 88.3,260.0 88.1,259.0 87.9,258.1 87.6,257.1 87.4,256.2 87.1,255.3 86.8,254.3 86.5,253.4 86.1,252.5 85.8,251.6 85.4,250.7 85.0,249.8 84.5,248.9 84.1,248.1 83.6,247.2 83.1,246.4 82.6,245.5 82.1,244.7 81.5,243.9 81.0,243.1 80.4,242.3 79.8,241.5 79.2,240.8" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="106.2" y="250.8" font-size="13" text-anchor="middle" fill="#dc2626">40°</text>
+<text x="160.1" y="139.2" font-size="14" text-anchor="middle" fill="#111827">50 m</text>
+<text x="28.8" y="275.5" font-size="12" text-anchor="middle" fill="#111827">1 m</text>
+</svg>

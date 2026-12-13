@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 268" width="364" height="268" font-family="Times New Roman,serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0369a1" stroke-width="1.2"/></pattern></defs>
+<circle cx="134.0" cy="134.0" r="108.0" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="290.0" cy="134.0" r="48.0" fill="none" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="134.0" y1="134.0" x2="290.0" y2="134.0" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="175.5" y1="34.3" x2="308.5" y2="89.7" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="242.0" y1="134.0" x2="242.0" y2="62.0" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="134.0" y1="134.0" x2="175.5" y2="34.3" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="290.0" y1="134.0" x2="308.5" y2="89.7" stroke="#1f2937" stroke-width="1.6"/>
+<line x1="134.0" y1="134.0" x2="242.0" y2="62.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="290.0" y1="134.0" x2="242.0" y2="62.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="242.0" y1="134.0" x2="175.5" y2="34.3" stroke="#16a34a" stroke-width="1.6"/>
+<line x1="242.0" y1="134.0" x2="308.5" y2="89.7" stroke="#16a34a" stroke-width="1.6"/>
+<circle cx="134.0" cy="134.0" r="2.6" fill="#111827"/>
+<text x="134.0" y="155.2" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">O</text>
+<circle cx="290.0" cy="134.0" r="2.6" fill="#111827"/>
+<text x="300.0" y="151.2" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">O'</text>
+<circle cx="242.0" cy="134.0" r="2.6" fill="#111827"/>
+<text x="252.0" y="151.2" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">A</text>
+<circle cx="175.5" cy="34.3" r="2.6" fill="#111827"/>
+<text x="169.5" y="27.6" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">B</text>
+<circle cx="308.5" cy="89.7" r="2.6" fill="#111827"/>
+<text x="316.5" y="82.9" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">C</text>
+<circle cx="242.0" cy="62.0" r="2.6" fill="#111827"/>
+<text x="242.0" y="53.3" font-size="15" text-anchor="middle" fill="#111827" font-style="italic">M</text>
+</svg>

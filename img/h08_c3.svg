@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 425 203" width="425" height="203" font-family="Times New Roman,serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0369a1" stroke-width="1.2"/></pattern></defs>
+<line x1="26.0" y1="159.2" x2="398.6" y2="159.2" stroke="#a16207" stroke-width="2.2"/>
+<polygon points="50.0,159.3 242.6,159.3 242.6,177.2 50.0,177.2" fill="#bae6fd" stroke="#1f2937" stroke-width="0.5" stroke-linejoin="round"/>
+<line x1="50.0" y1="159.2" x2="50.0" y2="41.0" stroke="#92400e" stroke-width="4"/>
+<circle cx="50.0" cy="47.0" r="21.0" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+<line x1="254.6" y1="159.2" x2="50.0" y2="41.0" stroke="#f59e0b" stroke-width="1.6"/>
+<line x1="374.6" y1="159.2" x2="50.0" y2="41.0" stroke="#f59e0b" stroke-width="1.6"/>
+<polyline points="233.8,147.2 233.6,147.6 233.4,147.9 233.2,148.3 233.0,148.7 232.9,149.1 232.7,149.4 232.5,149.8 232.3,150.2 232.2,150.6 232.0,151.0 231.9,151.4 231.8,151.8 231.6,152.2 231.5,152.6 231.4,153.0 231.3,153.4 231.2,153.8 231.1,154.2 231.0,154.6 231.0,155.0 230.9,155.4 230.8,155.9 230.8,156.3 230.7,156.7 230.7,157.1 230.7,157.5 230.6,157.9 230.6,158.4 230.6,158.8 230.6,159.2" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="216.9" y="153.7" font-size="13" text-anchor="middle" fill="#dc2626">30°</text>
+<polyline points="340.8,146.9 340.6,147.3 340.5,147.7 340.4,148.1 340.2,148.5 340.1,148.9 340.0,149.3 339.9,149.7 339.8,150.1 339.7,150.5 339.6,150.9 339.5,151.3 339.4,151.7 339.3,152.1 339.2,152.5 339.1,152.9 339.1,153.4 339.0,153.8 339.0,154.2 338.9,154.6 338.8,155.0 338.8,155.4 338.8,155.9 338.7,156.3 338.7,156.7 338.7,157.1 338.6,157.5 338.6,157.9 338.6,158.4 338.6,158.8 338.6,159.2" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-linejoin="round"/>
+<text x="321.4" y="154.4" font-size="13" text-anchor="middle" fill="#dc2626">20°</text>
+<line x1="254.6" y1="166.4" x2="374.6" y2="166.4" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="314.6" y="169.0" font-size="13" text-anchor="middle" fill="#1d4ed8">20 m</text>
+<text x="152.3" y="173.4" font-size="13" text-anchor="middle" fill="#0369a1">sông</text>
+<text x="35.0" y="105.3" font-size="15" text-anchor="middle" fill="#111827">h</text>
+</svg>

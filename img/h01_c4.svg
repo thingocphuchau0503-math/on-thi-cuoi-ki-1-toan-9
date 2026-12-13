@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 292 311" width="292" height="311" font-family="Times New Roman,serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0369a1" stroke-width="1.2"/></pattern></defs>
+<polygon points="26.0,266.0 266.0,266.0 266.0,26.0 26.0,26.0" fill="#bbf7d0" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>
+<circle cx="146.0" cy="146.0" r="48.0" fill="#fbcfe8" stroke="#1f2937" stroke-width="1.6"/>
+<circle cx="146.0" cy="146.0" r="2.6" fill="#111827"/>
+<line x1="146.0" y1="146.0" x2="194.0" y2="146.0" stroke="#1f2937" stroke-width="1.6"/>
+<text x="170.0" y="136.2" font-size="13" text-anchor="middle" fill="#111827">2 m</text>
+<line x1="26.0" y1="285.2" x2="266.0" y2="285.2" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="146.0" y="282.1" font-size="13" text-anchor="middle" fill="#1d4ed8">x (m)</text>
+</svg>

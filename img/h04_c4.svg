@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 148 228" width="148" height="228" font-family="Times New Roman,serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9" fill="none" stroke="#1d4ed8" stroke-width="1.6"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#e0f2fe"/><line x1="0" y1="0" x2="0" y2="6" stroke="#0369a1" stroke-width="1.2"/></pattern></defs>
+<polygon points="26.0,186.0 106.0,186.0 106.0,66.0 106.0,66.0 105.9,62.9 105.5,59.7 104.9,56.7 104.0,53.6 103.0,50.7 101.6,47.8 100.1,45.1 98.4,42.5 96.4,40.0 94.3,37.7 92.0,35.6 89.5,33.6 86.9,31.9 84.2,30.4 81.3,29.0 78.4,28.0 75.3,27.1 72.3,26.5 69.1,26.1 66.0,26.0 62.9,26.1 59.7,26.5 56.7,27.1 53.6,28.0 50.7,29.0 47.8,30.4 45.1,31.9 42.5,33.6 40.0,35.6 37.7,37.7 35.6,40.0 33.6,42.5 31.9,45.1 30.4,47.8 29.0,50.7 28.0,53.6 27.1,56.7 26.5,59.7 26.1,62.9 26.0,66.0 26.0,66.0" fill="#bae6fd" stroke="#1f2937" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="26.0" y1="66.0" x2="106.0" y2="66.0" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="26.0" y1="202.0" x2="106.0" y2="202.0" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="66.0" y="193.8" font-size="13" text-anchor="middle" fill="#1d4ed8">x</text>
+<line x1="122.0" y1="186.0" x2="122.0" y2="66.0" stroke="#1d4ed8" stroke-width="1.2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+<text x="109.2" y="130.6" font-size="13" text-anchor="middle" fill="#1d4ed8">y</text>
+</svg>
