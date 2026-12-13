@@ -90,6 +90,12 @@
         delete db.students[sid];
         save();
       },
+      async resetStudent(sid, patch) {
+        if (db.students[sid]) {
+          db.students[sid] = deepMerge(db.students[sid], clone(patch));
+          save();
+        }
+      },
       async createSubmission(meta, images) {
         const id = uid();
         db.submissions[id] = { ...meta, nImages: images.length, createdAt: Date.now(), status: "cho" };
@@ -267,6 +273,10 @@
         await call("deleteStudent", { pw: sessionStorage.getItem(TPW), sid });
         stuPoll && stuPoll.now();
       },
+      async resetStudent(sid, patch) {
+        await call("mergeStudent", { sid, data: patch });
+        stuPoll && stuPoll.now();
+      },
       watchAssignments(cb) {
         let last = [];
         const f = () => cb(clone(last));
@@ -349,6 +359,74 @@
     const t = h(`<div class="toast">${msg}</div>`);
     document.body.append(t);
     setTimeout(() => t.remove(), 2600);
+  }
+  var BLANK = { done: null, hints: null, sol: null, chk: null, read: null };
+  var IDS = { lop: () => [...E15.map((e) => e.id), ...D.knowledge.map((k) => k.id)], nha: () => [...HE.map((e) => e.id), ...PR.map((p) => p.id)] };
+  function clearPatch(area, ids) {
+    return { [area === "lop" ? "inclass" : "home"]: Object.fromEntries(ids.map((id) => [id, BLANK])) };
+  }
+  async function resetMany(list, patchFn, label) {
+    let n = 0;
+    for (const s of list) {
+      try {
+        await store.resetStudent(s.id, patchFn(s));
+        n++;
+      } catch (e) {
+        toast("L\u1ED7i: " + escHtml(e.message));
+        return;
+      }
+      if (list.length > 3) toast(`${label}: ${n}/${list.length}`);
+    }
+    toast(`\u0110\xE3 xo\xE1 ${label.toLowerCase()} \u2713`);
+  }
+  function manageDialog(s) {
+    const one = !!s;
+    const list = one ? [s] : clsStudents();
+    const who = one ? `h\u1ECDc sinh <b>${escHtml(s.name)}</b> (${escHtml(s.cls)})` : `<b>c\u1EA3 l\u1EDBp ${ui.cls}</b> (${list.length} h\u1ECDc sinh)`;
+    const deOpt = E15.map((e) => `<option value="${e.id}">${e.title} (tr\xEAn l\u1EDBp)</option>`).join("") + D.knowledge.map((k) => `<option value="${k.id}">Ki\u1EBFn th\u1EE9c: ${escHtml(k.title)}</option>`).join("") + HE.map((e) => `<option value="${e.id}">${e.title} (\u1EDF nh\xE0)</option>`).join("") + PR.map((p) => `<option value="${p.id}">Luy\u1EC7n d\u1EA1ng: ${escHtml(p.title)}</option>`).join("");
+    const dlg = h(`<div class="modal-bg"><div class="card modal"><h2>Xo\xE1 d\u1EEF li\u1EC7u</h2><p>\xC1p d\u1EE5ng cho ${who}. Xo\xE1 r\u1ED3i th\xEC kh\xF4ng kh\xF4i ph\u1EE5c \u0111\u01B0\u1EE3c.</p>
+    <div class="field"><label>Xo\xE1 ti\u1EBFn \u0111\u1ED9 m\u1ED9t \u0111\u1EC1 / m\u1ED9t b\xE0i</label><div class="row"><select class="inp" id="mset" style="flex:1;min-width:220px">${deOpt}</select><button class="btn warn sm" id="m1">Xo\xE1 \u0111\u1EC1 n\xE0y</button></div></div>
+    <div class="row" style="margin:12px 0"><button class="btn warn" id="mlop">Xo\xE1 to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 tr\xEAn l\u1EDBp</button><button class="btn warn" id="mnha">Xo\xE1 to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 \u1EDF nh\xE0</button></div>
+    <div class="row"><button class="btn bad" id="mdel">\u{1F5D1} Xo\xE1 h\u1EB3n ${one ? "h\u1ECDc sinh n\xE0y" : "t\u1EA5t c\u1EA3 h\u1ECDc sinh l\u1EDBp " + ui.cls}</button><span class="spacer"></span><button class="btn ghost" id="mx">\u0110\xF3ng</button></div></div></div>`);
+    document.body.append(dlg);
+    const close = () => dlg.remove();
+    dlg.onclick = (e) => {
+      if (e.target === dlg) close();
+    };
+    $("#mx").onclick = close;
+    const ask = (msg) => confirm(msg + (one ? ` c\u1EE7a ${s.name}?` : ` c\u1EE7a c\u1EA3 l\u1EDBp ${ui.cls}?`));
+    $("#m1").onclick = async () => {
+      const id = $("#mset").value;
+      const lop = !!(E15.find((e) => e.id === id) || D.knowledge.find((k) => k.id === id));
+      if (!ask(`Xo\xE1 ti\u1EBFn \u0111\u1ED9 "${$("#mset").selectedOptions[0].text}"`)) return;
+      close();
+      await resetMany(list, () => clearPatch(lop ? "lop" : "nha", [id]), "Ti\u1EBFn \u0111\u1ED9 \u0111\u1EC1");
+    };
+    $("#mlop").onclick = async () => {
+      if (!ask("Xo\xE1 to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 TR\xCAN L\u1EDAP")) return;
+      close();
+      await resetMany(list, () => clearPatch("lop", IDS.lop()), "Ti\u1EBFn \u0111\u1ED9 tr\xEAn l\u1EDBp");
+    };
+    $("#mnha").onclick = async () => {
+      if (!ask("Xo\xE1 to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9 \u1EDE NH\xC0")) return;
+      close();
+      await resetMany(list, () => clearPatch("nha", IDS.nha()), "Ti\u1EBFn \u0111\u1ED9 \u1EDF nh\xE0");
+    };
+    $("#mdel").onclick = async () => {
+      if (!confirm(one ? `Xo\xE1 h\u1EB3n h\u1ECDc sinh "${s.name}" kh\u1ECFi danh s\xE1ch?` : `Xo\xE1 h\u1EB3n T\u1EA4T C\u1EA2 ${list.length} h\u1ECDc sinh l\u1EDBp ${ui.cls}?`)) return;
+      close();
+      let n = 0;
+      for (const x of list) {
+        try {
+          await store.deleteStudent(x.id);
+          n++;
+        } catch (e) {
+          toast("L\u1ED7i: " + escHtml(e.message));
+          break;
+        }
+      }
+      toast(`\u0110\xE3 xo\xE1 ${n} h\u1ECDc sinh \u2713`);
+    };
   }
   var isOnline = (s) => s.lastSeen && Date.now() - s.lastSeen < ONLINE_MS;
   var clsStudents = () => students.filter((s) => s.cls === ui.cls).sort((a, b) => ui.sort === "name" ? a.name.split(" ").pop().localeCompare(b.name.split(" ").pop(), "vi") || a.name.localeCompare(b.name, "vi") : prog(b) - prog(a));
@@ -444,10 +522,10 @@
         const c = cnt(s, "inclass", e.id);
         return `<td><span class="cell ${c.n === c.t ? "ok" : ""}" style="width:44px;${c.n && c.n < c.t ? "background:#bfdbfe;color:#1e3a8a" : ""}">${c.n ? c.n + "/" + c.t : ""}</span></td>`;
       }).join("")}
-      <td><button class="btn ghost sm" data-del="${s.id}" title="Xo\xE1 h\u1ECDc sinh (nh\u1EADp sai t\xEAn)">\u{1F5D1}</button></td></tr>`).join("");
+      <td><button class="btn ghost sm" data-man="${s.id}" title="Xo\xE1 ti\u1EBFn \u0111\u1ED9 / xo\xE1 h\u1ECDc sinh">\u{1F5D1}</button></td></tr>`).join("");
     } else {
       const U = unitsOf(de);
-      head = `<th class="name">H\u1ECDc sinh</th><th>\u0110ang l\xE0m</th>${U.map((u) => `<th>${u.label}</th>`).join("")}<th>Xong</th><th>G\u1EE3i \xFD \u0111\xE3 xem</th>`;
+      head = `<th class="name">H\u1ECDc sinh</th><th>\u0110ang l\xE0m</th>${U.map((u) => `<th>${u.label}</th>`).join("")}<th>Xong</th><th>G\u1EE3i \xFD \u0111\xE3 xem</th><th></th>`;
       rows = list.map((s) => {
         const d = doneOf(s, "inclass", de);
         const hints = ((s.inclass || {})[de] || {}).hints || {};
@@ -460,7 +538,7 @@
           ui.prevDone[k] = !!d[u.key];
           return `<td><span class="cell ${d[u.key] ? "ok" : ""} ${fl ? "flash" : ""}" title="${d[u.key] ? "Xong l\xFAc " + clock(d[u.key]) : "Ch\u01B0a"}">${d[u.key] ? "\u2713" : ""}</span></td>`;
         }).join("")}
-        <td><b>${c}/${U.length}</b></td><td class="small">${Object.values(hints).reduce((a, b) => a + b, 0) || ""}</td></tr>`;
+        <td><b>${c}/${U.length}</b></td><td class="small">${Object.values(hints).reduce((a, b) => a + b, 0) || ""}</td><td><button class="btn ghost sm" data-reset1="${s.id}" title="Xo\xE1 ti\u1EBFn \u0111\u1ED9 \u0111\u1EC1 n\xE0y c\u1EE7a em n\xE0y">\u21BA</button></td></tr>`;
       }).join("");
     }
     let colsum = "";
@@ -479,7 +557,7 @@
     <div class="row" style="margin-bottom:10px">
       <select class="inp" id="de" style="max-width:280px"><option value="all">T\u1ED5ng quan 15 \u0111\u1EC1</option>${E15.map((e) => `<option value="${e.id}" ${e.id === de ? "selected" : ""}>${e.title}</option>`).join("")}</select>
       <select class="inp" id="sort" style="max-width:220px"><option value="name">S\u1EAFp theo t\xEAn</option><option value="prog" ${ui.sort === "prog" ? "selected" : ""}>S\u1EAFp theo ti\u1EBFn \u0111\u1ED9</option></select>
-      <span class="spacer"></span><button class="btn ghost sm" id="csv">\u2B07\uFE0F T\u1EA3i b\u1EA3ng (Excel/CSV)</button></div>
+      <span class="spacer"></span>${list.length ? `<button class="btn ghost sm" id="manall">\u{1F9F9} Xo\xE1 d\u1EEF li\u1EC7u l\u1EDBp ${ui.cls}\u2026</button>` : ""}<button class="btn ghost sm" id="csv">\u2B07\uFE0F T\u1EA3i b\u1EA3ng (Excel/CSV)</button></div>
     ${list.length ? `<div class="tblwrap"><table class="t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="card empty">Ch\u01B0a c\xF3 h\u1ECDc sinh l\u1EDBp ${ui.cls} n\xE0o v\xE0o web.</div>`}
     ${colsum}
     <p class="small muted">B\u1EA3ng t\u1EF1 c\u1EADp nh\u1EADt v\xE0i gi\xE2y sau khi h\u1ECDc sinh b\u1EA5m \u201C\u0110\xE3 ho\xE0n th\xE0nh c\xE2u n\xE0y\u201D. Ch\u1EA5m xanh: \u0111ang tr\u1EF1c tuy\u1EBFn.</p>`);
@@ -494,15 +572,21 @@
       render();
     };
     $("#csv").onclick = () => exportCSV("lop");
-    $$("[data-del]").forEach((b) => b.onclick = async () => {
-      const s = students.find((x) => x.id === b.dataset.del);
-      if (confirm(`Xo\xE1 h\u1ECDc sinh \u201C${s.name}\u201D (${s.cls}) v\xE0 to\xE0n b\u1ED9 ti\u1EBFn \u0111\u1ED9?`)) await store.deleteStudent(s.id);
+    bindManage();
+    $$("[data-reset1]").forEach((b) => b.onclick = async () => {
+      const s = students.find((x) => x.id === b.dataset.reset1);
+      const e = E15.find((x) => x.id === ui.de);
+      if (confirm(`Xo\xE1 ti\u1EBFn \u0111\u1ED9 ${e.title} c\u1EE7a ${s.name}?`)) await resetMany([s], () => clearPatch("lop", [ui.de]), "Ti\u1EBFn \u0111\u1ED9 \u0111\u1EC1");
     });
+  }
+  function bindManage() {
+    $$("[data-man]").forEach((b) => b.onclick = () => manageDialog(students.find((x) => x.id === b.dataset.man)));
+    $("#manall") && ($("#manall").onclick = () => manageDialog(null));
   }
   function viewNha() {
     const list = clsStudents();
     const chkOf = (s, id) => Object.values(((s.home || {})[id] || {}).chk || {});
-    const head = `<th class="name">H\u1ECDc sinh</th>${PR.map((p, i) => `<th title="${escHtml(p.title)}">D\u1EA1ng ${i + 1}</th>`).join("")}${HE.map((e) => `<th>\u0110\u1EC1 ${e.so}</th>`).join("")}<th title="S\u1ED1 c\xE2u h\u1ECDc sinh t\u1EF1 ch\u1EA5m l\xE0 \u0111\xFAng / s\u1ED1 c\xE2u \u0111\xE3 t\u1EF1 ch\u1EA5m">T\u1EF1 ch\u1EA5m \u0111\xFAng</th>`;
+    const head = `<th class="name">H\u1ECDc sinh</th>${PR.map((p, i) => `<th title="${escHtml(p.title)}">D\u1EA1ng ${i + 1}</th>`).join("")}${HE.map((e) => `<th>\u0110\u1EC1 ${e.so}</th>`).join("")}<th title="S\u1ED1 c\xE2u h\u1ECDc sinh t\u1EF1 ch\u1EA5m l\xE0 \u0111\xFAng / s\u1ED1 c\xE2u \u0111\xE3 t\u1EF1 ch\u1EA5m">T\u1EF1 ch\u1EA5m \u0111\xFAng</th><th></th>`;
     const rows = list.map((s) => {
       let dung = 0, tong = 0;
       const cells = [...PR, ...HE].map((e) => {
@@ -516,12 +600,13 @@
         return `<td><span class="cell ${c.n === c.t ? "ok" : ""}" style="width:44px;${c.n && c.n < c.t ? "background:#ddd6fe;color:#4c1d95" : ""}">${c.n ? c.n + "/" + c.t : ""}</span>${tag}</td>`;
       }).join("");
       const tb = tong ? `${dung}/${tong}` : "";
-      return `<tr><td class="name"><span class="dotonl ${isOnline(s) ? "on" : ""}"></span>${escHtml(s.name)}<div class="small muted">${escHtml(s.mode === "nha" ? s.at || "" : "")}</div></td>${cells}<td><b>${tb}</b></td></tr>`;
+      return `<tr><td class="name"><span class="dotonl ${isOnline(s) ? "on" : ""}"></span>${escHtml(s.name)}<div class="small muted">${escHtml(s.mode === "nha" ? s.at || "" : "")}</div></td>${cells}<td><b>${tb}</b></td><td><button class="btn ghost sm" data-man="${s.id}" title="Xo\xE1 ti\u1EBFn \u0111\u1ED9 / xo\xE1 h\u1ECDc sinh">\u{1F5D1}</button></td></tr>`;
     }).join("");
     app.innerHTML = frame(`<div class="row" style="margin-bottom:10px"><div class="muted">S\u1ED1 c\xE2u \u0111\xE3 l\xE0m (h\u1ECDc sinh t\u1EF1 \u0111\xE1nh d\u1EA5u) v\xE0 s\u1ED1 c\xE2u t\u1EF1 ch\u1EA5m \u0111\xFAng sau khi xem l\u1EDDi gi\u1EA3i. B\xE0i n\u1ED9p nh\u1EADn qua Canvas. D\u1EA1ng 1\u20137: ${PR.map((p, i) => `${i + 1}. ${escHtml(p.title)}`).join(" \xB7 ")}</div>
-      <span class="spacer"></span><button class="btn ghost sm" id="csv">\u2B07\uFE0F T\u1EA3i b\u1EA3ng (Excel/CSV)</button></div>
+      <span class="spacer"></span>${list.length ? `<button class="btn ghost sm" id="manall">\u{1F9F9} Xo\xE1 d\u1EEF li\u1EC7u l\u1EDBp ${ui.cls}\u2026</button>` : ""}<button class="btn ghost sm" id="csv">\u2B07\uFE0F T\u1EA3i b\u1EA3ng (Excel/CSV)</button></div>
     ${list.length ? `<div class="tblwrap"><table class="t"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="card empty">Ch\u01B0a c\xF3 h\u1ECDc sinh l\u1EDBp ${ui.cls}.</div>`}`);
     bindFrame();
+    bindManage();
     $("#csv").onclick = () => exportCSV("nha");
   }
   function viewGiao() {

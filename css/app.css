@@ -152,3 +152,8 @@ select.inp,input.inp,textarea.inp{font-size:17px;min-height:46px}
   .modes{grid-template-columns:1fr}
 }
 @media (max-width:600px){ .wrap{padding:12px} .qcard{padding:16px;font-size:17px} }
+
+/* hộp thoại xoá dữ liệu (trang giáo viên) */
+.modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+.modal{max-width:640px;width:100%}
+.btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}

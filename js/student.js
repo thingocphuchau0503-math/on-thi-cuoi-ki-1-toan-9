@@ -90,6 +90,12 @@
         delete db.students[sid];
         save2();
       },
+      async resetStudent(sid, patch) {
+        if (db.students[sid]) {
+          db.students[sid] = deepMerge(db.students[sid], clone(patch));
+          save2();
+        }
+      },
       async createSubmission(meta, images) {
         const id = uid();
         db.submissions[id] = { ...meta, nImages: images.length, createdAt: Date.now(), status: "cho" };
@@ -265,6 +271,10 @@
       },
       async deleteStudent(sid) {
         await call("deleteStudent", { pw: sessionStorage.getItem(TPW), sid });
+        stuPoll && stuPoll.now();
+      },
+      async resetStudent(sid, patch) {
+        await call("mergeStudent", { sid, data: patch });
         stuPoll && stuPoll.now();
       },
       watchAssignments(cb) {
