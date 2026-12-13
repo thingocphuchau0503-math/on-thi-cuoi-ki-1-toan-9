@@ -157,3 +157,15 @@ select.inp,input.inp,textarea.inp{font-size:17px;min-height:46px}
 .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal{max-width:640px;width:100%}
 .btn.bad{background:var(--bad);color:#fff;border-color:var(--bad)}
+
+/* xem trước đề (trang giáo viên, tab Giao bài) */
+.card.preview{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto}
+.pv-q{border-top:1px solid var(--line,#e5e7eb);padding:14px 0}
+.pv-q:first-child{border-top:0}
+.pv-q .qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.pv-q .fig img{max-width:min(100%,420px)}
+.pv-q .part{margin:8px 0 0 10px}
+details.pv-sol{margin:6px 0 4px;font-size:.95em}
+details.pv-sol summary{cursor:pointer;color:var(--home);font-weight:700;font-size:14px}
+details.pv-sol .hint,details.pv-sol .sol{margin:6px 0}
+@media (max-width:1000px){.giao-grid{grid-template-columns:1fr !important}.card.preview{position:static;max-height:none}}

@@ -313,6 +313,20 @@
 
   // src/app/render.js
   var esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  function md(text) {
+    if (text == null) return "";
+    const parts = String(text).split("$");
+    return parts.map((p, i) => {
+      if (i % 2 === 1) {
+        try {
+          return window.katex.renderToString(p, { throwOnError: false, strict: "ignore" });
+        } catch {
+          return esc(p);
+        }
+      }
+      return esc(p).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    }).join("");
+  }
   var h = (html) => {
     const t = document.createElement("template");
     t.innerHTML = html.trim();
@@ -609,10 +623,25 @@
     bindManage();
     $("#csv").onclick = () => exportCSV("nha");
   }
-  function viewGiao() {
-    const opts = `<optgroup label="10 \u0111\u1EC1 luy\u1EC7n \u1EDF nh\xE0">${HE.map((e) => `<option value="${e.id}">${e.title} \u2013 ${e.level}</option>`).join("")}</optgroup>
-    <optgroup label="Luy\u1EC7n theo d\u1EA1ng">${PR.map((p) => `<option value="${p.id}">${escHtml(p.title)}</option>`).join("")}</optgroup>`;
-    const list = assigns.map((a) => {
+  function previewSet(id) {
+    const set = ALL[id];
+    if (!set) return "";
+    const isPr = !!PR.find((p) => p.id === id);
+    const fig = (f) => f ? `<div class="fig"><img src="img/${f}" alt="H\xECnh minh ho\u1EA1"></div>` : "";
+    const extra = (hints, lg, dapso) => hints && hints.length || lg && lg.length || dapso ? `<details class="pv-sol"><summary>G\u1EE3i \xFD & l\u1EDDi gi\u1EA3i</summary>
+      ${(hints || []).map((x, i) => `<div class="hint"><b>G\u1EE3i \xFD ${i + 1}:</b> ${md(x)}</div>`).join("")}
+      ${lg && lg.length ? `<div class="sol"><b>\u{1F4D7} L\u1EDDi gi\u1EA3i</b>${lg.map((l) => `<div class="line">${md(l)}</div>`).join("")}</div>` : ""}
+      ${dapso ? `<div>\u0110\xE1p s\u1ED1: <span class="ans">${md(dapso)}</span></div>` : ""}</details>` : "";
+    const qs = isPr ? set.items.map((it) => `<div class="pv-q"><div class="qh"><span class="no">B\xE0i ${escHtml(it.id)}</span></div><div class="stem">${md(it.de)}</div>${fig(it.fig)}${extra(it.hints, it.loigiai, it.dapso)}</div>`) : set.questions.map((q) => `<div class="pv-q"><div class="qh"><span class="no">C\xE2u ${escHtml(q.id)}</span>${q.diem ? `<span class="muted small">(${String(q.diem).replace(".", ",")} \u0111i\u1EC3m)</span>` : ""}</div>
+        <div class="stem">${md(q.de)}</div>${fig(q.fig)}${extra(q.hints, q.loigiai, q.dapso)}
+        ${(q.parts || []).map((p) => `<div class="part"><b>${escHtml(p.id)})</b> ${md(p.de)}${p.diem ? ` <span class="muted small">(${String(p.diem).replace(".", ",")} \u0111i\u1EC3m)</span>` : ""}${extra(p.hints, p.loigiai, p.dapso)}</div>`).join("")}</div>`);
+    const n = unitsOf(id).length;
+    return `<div class="row" style="align-items:center"><h2 style="margin:0">${escHtml(isPr ? "Luy\u1EC7n d\u1EA1ng: " + set.title : set.title)}</h2>${set.level ? `<span class="pill">${escHtml(set.level)}</span>` : ""}<span class="spacer"></span><span class="small muted">${n} c\xE2u nh\u1ECF</span>
+    <button class="btn ghost sm" id="pvopen">M\u1EDF h\u1EBFt l\u1EDDi gi\u1EA3i</button></div>
+    <div class="pv-body">${qs.join("")}</div>`;
+  }
+  function assignListHtml() {
+    return assigns.map((a) => {
       const per = (a.classes || []).map((c) => {
         const tot = students.filter((s) => s.cls === c).length;
         const n = students.filter((s) => s.cls === c && (() => {
@@ -622,17 +651,54 @@
         return `<span class="pill">${c}: ${n}/${tot} \u0111\xE3 l\xE0m xong</span>`;
       }).join("");
       return `<div class="subitem" style="cursor:default"><div style="flex:1"><b>${escHtml(a.title)}</b><div class="small muted">${a.due ? "H\u1EA1n: " + new Date(a.due).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" }) + " \xB7 " : ""}giao ${timeAgo(a.createdAt)}${a.note ? " \xB7 " + escHtml(a.note) : ""}</div><div>${per}</div></div>
-      <button class="btn ghost sm" data-delA="${a.id}">Thu h\u1ED3i</button></div>`;
-    }).join("");
-    app.innerHTML = frame(`<div class="grid" style="grid-template-columns:minmax(280px,420px) 1fr;align-items:start">
+      <button class="btn ghost sm" data-pv="${a.setId}">Xem \u0111\u1EC1</button><button class="btn ghost sm" data-delA="${a.id}">Thu h\u1ED3i</button></div>`;
+    }).join("") || `<div class="empty">Ch\u01B0a giao b\xE0i n\xE0o.</div>`;
+  }
+  function refreshAssignList() {
+    $("#alist").innerHTML = assignListHtml();
+    bindAssignList();
+  }
+  function bindAssignList() {
+    $$("[data-delA]").forEach((b) => b.onclick = async () => {
+      if (confirm("Thu h\u1ED3i b\xE0i \u0111\xE3 giao?")) await store.deleteAssignment(b.dataset.dela || b.getAttribute("data-delA"));
+    });
+    $$("[data-pv]").forEach((b) => b.onclick = () => {
+      $("#gset").value = b.dataset.pv;
+      $("#gset").onchange({ target: $("#gset") });
+      $(".preview").scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  function viewGiao() {
+    const opts = `<optgroup label="10 \u0111\u1EC1 luy\u1EC7n \u1EDF nh\xE0">${HE.map((e) => `<option value="${e.id}">${e.title} \u2013 ${e.level}</option>`).join("")}</optgroup>
+    <optgroup label="Luy\u1EC7n theo d\u1EA1ng">${PR.map((p) => `<option value="${p.id}">${escHtml(p.title)}</option>`).join("")}</optgroup>`;
+    const list = assignListHtml();
+    ui.gset = ui.gset && ALL[ui.gset] ? ui.gset : HE[0].id;
+    app.innerHTML = frame(`<div class="grid giao-grid" style="grid-template-columns:minmax(280px,400px) 1fr;align-items:start"><div>
     <div class="card"><h2>Giao b\xE0i m\u1EDBi</h2>
       <div class="field"><label>L\u1EDBp</label><div class="row">${CFG2.classes.map((c) => `<label class="pill" style="font-size:16px"><input type="checkbox" value="${c}" class="gcls" ${c === ui.cls ? "checked" : ""}> ${c}</label>`).join("")}</div></div>
-      <div class="field"><label>B\xE0i</label><select class="inp" id="gset">${opts}</select></div>
+      <div class="field"><label>B\xE0i</label><select class="inp" id="gset">${opts}</select><div class="small muted" style="margin-top:4px">To\xE0n b\u1ED9 \u0111\u1EC1 \u0111ang ch\u1ECDn (c\xE2u h\u1ECFi, h\xECnh, g\u1EE3i \xFD, l\u1EDDi gi\u1EA3i) hi\u1EC7n \u1EDF khung \u201CXem tr\u01B0\u1EDBc\u201D.</div></div>
       <div class="field"><label>H\u1EA1n ho\xE0n th\xE0nh</label><input class="inp" type="datetime-local" id="gdue"></div>
       <div class="field"><label>L\u1EDDi nh\u1EAFn (kh\xF4ng b\u1EAFt bu\u1ED9c)</label><input class="inp" id="gnote" placeholder="V\xED d\u1EE5: L\xE0m c\xE2u 1 \u0111\u1EBFn c\xE2u 5"></div>
       <button class="btn home" id="gsave">\u{1F4CC} Giao b\xE0i</button></div>
-    <div class="card" style="padding:0"><h2 style="padding:16px 18px 0">B\xE0i \u0111\xE3 giao</h2>${list || `<div class="empty">Ch\u01B0a giao b\xE0i n\xE0o.</div>`}</div></div>`);
+    <div class="card" style="padding:0"><h2 style="padding:16px 18px 0">B\xE0i \u0111\xE3 giao</h2><div id="alist">${list || `<div class="empty">Ch\u01B0a giao b\xE0i n\xE0o.</div>`}</div></div></div>
+    <div class="card preview"><div class="small muted" style="font-weight:700;letter-spacing:.04em">XEM TR\u01AF\u1EDAC</div><div id="pv">${previewSet(ui.gset)}</div></div></div>`);
     bindFrame();
+    $("#gset").value = ui.gset;
+    const bindPv = () => {
+      $("#pvopen") && ($("#pvopen").onclick = () => {
+        const ds = $$("#pv details");
+        const open = !ds.every((d) => d.open);
+        ds.forEach((d) => d.open = open);
+        $("#pvopen").textContent = open ? "\u1EA8n h\u1EBFt l\u1EDDi gi\u1EA3i" : "M\u1EDF h\u1EBFt l\u1EDDi gi\u1EA3i";
+      });
+    };
+    $("#gset").onchange = (e) => {
+      ui.gset = e.target.value;
+      $("#pv").innerHTML = previewSet(ui.gset);
+      bindPv();
+      $(".preview").scrollTop = 0;
+    };
+    bindPv();
     $("#gsave").onclick = async () => {
       const classes = $$(".gcls").filter((x) => x.checked).map((x) => x.value);
       if (!classes.length) return toast("Ch\u1ECDn \xEDt nh\u1EA5t m\u1ED9t l\u1EDBp");
@@ -642,9 +708,7 @@
       await store.createAssignment({ classes, setId, title: PR.find((p) => p.id === setId) ? "Luy\u1EC7n d\u1EA1ng: " + s.title : s.title, due, note: $("#gnote").value.trim() });
       toast("\u0110\xE3 giao b\xE0i \u2713");
     };
-    $$("[data-delA]").forEach((b) => b.onclick = async () => {
-      if (confirm("Thu h\u1ED3i b\xE0i \u0111\xE3 giao?")) await store.deleteAssignment(b.dataset.dela || b.getAttribute("data-delA"));
-    });
+    bindAssignList();
   }
   function exportCSV(kind) {
     const list = clsStudents();
@@ -693,7 +757,10 @@
       });
       store.watchAssignments((l) => {
         assigns = l;
-        if (ui.tab === "giao") render();
+        if (ui.tab === "giao") {
+          if ($("#alist")) refreshAssignList();
+          else render();
+        }
       });
       setInterval(() => {
         if (ui.tab === "lop") render();
