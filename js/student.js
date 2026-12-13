@@ -132,9 +132,22 @@
   }
   function createSheetStore(url) {
     const call = async (action, body = {}) => {
-      const r = await fetch(url, { method: "POST", body: JSON.stringify({ action, ...body }), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow" });
-      if (!r.ok) throw new Error("M\xE1y ch\u1EE7 tr\u1EA3 l\u1ED7i " + r.status);
-      const j = await r.json();
+      const ac = new AbortController();
+      const to = setTimeout(() => ac.abort(), 25e3);
+      let r, j;
+      try {
+        r = await fetch(url, { method: "POST", body: JSON.stringify({ action, ...body }), headers: { "Content-Type": "text/plain;charset=utf-8" }, redirect: "follow", signal: ac.signal });
+      } catch (e) {
+        throw new Error(e.name === "AbortError" ? "Google Trang t\xEDnh ph\u1EA3n h\u1ED3i qu\xE1 l\xE2u, th\u1EED l\u1EA1i sau \xEDt ph\xFAt." : "Kh\xF4ng k\u1EBFt n\u1ED1i \u0111\u01B0\u1EE3c Apps Script. Ki\u1EC3m tra m\u1EA1ng, v\xE0 khi Tri\u1EC3n khai ph\u1EA3i ch\u1ECDn \u201CNg\u01B0\u1EDDi c\xF3 quy\u1EC1n truy c\u1EADp: B\u1EA5t k\u1EF3 ai\u201D.");
+      } finally {
+        clearTimeout(to);
+      }
+      if (!r.ok) throw new Error("Apps Script tr\u1EA3 l\u1ED7i " + r.status + ". Ki\u1EC3m tra l\u1EA1i link trong js/config.js.");
+      try {
+        j = await r.json();
+      } catch {
+        throw new Error("Apps Script kh\xF4ng tr\u1EA3 \u0111\xFAng d\u1EEF li\u1EC7u. Ki\u1EC3m tra \u0111\xE3 d\xE1n \u0111\xFAng Code.gs v\xE0 tri\u1EC3n khai d\u1EA1ng \u1EE8ng d\u1EE5ng web.");
+      }
       if (!j.ok) throw new Error(j.error || "L\u1ED7i m\xE1y ch\u1EE7");
       return j.data;
     };
